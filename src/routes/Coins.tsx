@@ -2,9 +2,7 @@ import { Link } from "react-router-dom";
 import styled from "styled-components";
 
 const Container = styled.div`
-  width: full; //이게 맞나?
-  height: 100vh;
-  margin: 0 20px;
+  padding: 0 20px;
 `;
 const Header = styled.header`
   height: 20vh;
@@ -22,15 +20,16 @@ const Coin = styled.li`
   background-color: ${(props) => props.theme.textColor};
   color: ${(props) => props.theme.bgColor};
   border-radius: 15px;
-  a {
-    padding: 20px;
-    display: block;
-    color: inherit;
-    transition: 0.5 ease-in;
-    &:hover {
+  &:hover {
+    a {
       color: ${(props) => props.theme.accentColor};
     }
   }
+  a {
+  transition: color 0.2s ease-in;
+  display: block;
+  padding: 20px;
+}
 `;
 
 const coinData = [
@@ -71,7 +70,7 @@ function Coins() {
       <CoinList>
         {coinData.map((coin) => (
           <Coin key={coin.id}>
-            <Link to={`/${coin.symbol}`}>{coin.name}</Link>
+            <Link to={`/${coin.id}`}>{coin.name} &rarr;</Link>
           </Coin>
         ))}
       </CoinList>
