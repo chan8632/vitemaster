@@ -4,7 +4,8 @@ import styled from "styled-components";
 
 const Container = styled.div`
   padding: 0 20px;
-  max-width: 600px;
+  max-width: 480px;
+  margin: 0 auto;
 `;
 const Header = styled.header`
   height: 20vh;
@@ -15,6 +16,10 @@ const Header = styled.header`
 const Title = styled.h1`
   color: ${(props) => props.theme.accentColor};
   font-size: 50px;
+`;
+const Loader = styled.span`
+  text-align: center;
+  display: block;
 `;
 const CoinList = styled.ul``;
 const Coin = styled.li`
@@ -60,7 +65,9 @@ function Coins() {
       <Header>
         <Title>Coins</Title>
       </Header>
-      {loading ? 'loading' :
+      {loading ? (
+        <Loader>loading</Loader>
+      ) : (
         <CoinList>
           {coins.map((coin) => (
             <Coin key={coin.id}>
@@ -68,7 +75,7 @@ function Coins() {
             </Coin>
           ))}
         </CoinList>
-      }
+      )}
     </Container>
   );
 }
