@@ -1,13 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import styled from "styled-components";
 
 type RouteParmas = {
   coinId: string;
 };
-interface RouteStates  {
+interface RouteStates {
   name: string;
-};
+}
 const Container = styled.div`
   padding: 0 20px;
   max-width: 480px;
@@ -30,17 +30,31 @@ const Loader = styled.span`
 
 function Coin() {
   const [loading, setLoading] = useState(true);
+  const [info, setInfo] = useState({});
+  const [priceInfo, setPriceInfo] = useState({});
+
   const { coinId } = useParams<RouteParmas>();
   const { state } = useLocation();
   const locationState = state as RouteStates;
-  
-  console.log();
+  useEffect(() => {
+    (async () => {
+      const info = await (
+        await fetch(`https://api.coinpaprika.com/v1/coins/${coinId}`)
+      ).json();
+      const priceInfo = await (
+        await fetch(`https://api.coinpaprika.com/v1/tickers/${coinId}`)
+      ).json();
+      setInfo(info);
+      setPriceInfo(priceInfo);
+    })();
+    
+  });
   return (
     <Container>
       <Header>
-        <Title>{locationState?.name || 'Loading'}</Title>
+        <Title>{locationState?.name || "Loading"}</Title>
       </Header>
-      {loading ? <Loader>loading</Loader> : null}
+      {loading ? <Loader>loading</Loader> : <span>{info.hello}</span>}
     </Container>
   );
 }
