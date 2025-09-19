@@ -36,8 +36,15 @@ const Coin = styled.li`
     transition: color 0.2s ease-in;
     display: block;
     padding: 20px;
+    display: flex;
+    align-items: center;
   }
 `;
+const Img = styled.img`
+  width: 25px;
+  height: 25px;
+  margin-right: 10px;
+`
 
 interface coinInterface {
   id: string;
@@ -48,6 +55,7 @@ interface coinInterface {
   is_active: boolean;
   type: string;
 }
+
 function Coins() {
   const [coins, setCoins] = useState<coinInterface[]>([]);
   const [loading, setLoading] = useState(true);
@@ -71,7 +79,12 @@ function Coins() {
         <CoinList>
           {coins.map((coin) => (
             <Coin key={coin.id}>
-              <Link to={`/${coin.id}`}>{coin.name} &rarr;</Link>
+              <Link to={`/${coin.id}`} state={{ name: `${coin.name}` }}>
+                <Img
+                  src={`https://static.coinpaprika.com/coin/${coin.id}/logo.png`}
+                />
+                {coin.name} &rarr;
+              </Link>
             </Coin>
           ))}
         </CoinList>
