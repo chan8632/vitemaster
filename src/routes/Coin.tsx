@@ -9,7 +9,7 @@ interface RouteStates {
   name: string;
 }
 
-interface Info {
+interface InfoData {
   id: string;
   name: string;
   symbol: string;
@@ -31,7 +31,7 @@ interface Info {
   last_data_at: string;
 }
 
-interface PriceInfo {
+interface PriceData {
   id: string;
   name: string;
   symbol: string;
@@ -41,28 +41,29 @@ interface PriceInfo {
   beta_value: number;
   first_data_at: string;
   last_updated: string;
-  quotes: QuotesInfo;
+  quotes: {
+    USD: {
+      price: number;
+      volume_24h: number;
+      volume_24h_change_24h: number;
+      market_cap: number;
+      market_cap_change_24h: number;
+      percent_change_15m: number;
+      percent_change_30m: number;
+      percent_change_1h: number;
+      percent_change_6h: number;
+      percent_change_12h: number;
+      percent_change_24h: number;
+      percent_change_7d: number;
+      percent_change_30d: number;
+      percent_change_1y: number;
+      ath_price: number;
+      ath_date: string;
+      percent_from_price_ath: number;
+    };
+  };
 }
 
-interface QuotesInfo {
-  price: number;
-  volume_24h: number;
-  volume_24h_change_24h: number;
-  market_cap: number;
-  market_cap_change_24h: number;
-  percent_change_15m: number;
-  percent_change_30m: number;
-  percent_change_1h: number;
-  percent_change_6h: number;
-  percent_change_12h: number;
-  percent_change_24h: number;
-  percent_change_7d: number;
-  percent_change_30d: number;
-  percent_change_1y: number;
-  ath_price: number;
-  ath_date: string;
-  percent_from_price_ath: number;
-}
 const Container = styled.div`
   padding: 0 20px;
   max-width: 480px;
@@ -85,8 +86,8 @@ const Loader = styled.span`
 
 function Coin() {
   const [loading, setLoading] = useState(true);
-  const [info, setInfo] = useState<Info[]>({});
-  const [priceInfo, setPriceInfo] = useState<PriceInfo>({});
+  const [info, setInfo] = useState<InfoData>();
+  const [priceInfo, setPriceInfo] = useState<PriceData>();
 
   const { coinId } = useParams<RouteParmas>();
   const { state } = useLocation();
@@ -112,7 +113,7 @@ function Coin() {
       <Header>
         <Title>{locationState?.name || "Loading"}</Title>
       </Header>
-      {loading ? <Loader>loading</Loader> : }
+      {loading ? <Loader>loading</Loader> : null}
     </Container>
   );
 }
